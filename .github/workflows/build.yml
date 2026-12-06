@@ -1,0 +1,21 @@
+name: build-windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Static resource checks
+        run: python tools/check_resources.py
+      - name: Build, self-test, package
+        shell: pwsh
+        run: ./build/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PES13Arena-dist
+          path: dist/
