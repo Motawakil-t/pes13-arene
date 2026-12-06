@@ -1,0 +1,17 @@
+<Application x:Class="PES13Arena.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Index 0 = theme, index 1 = strings. ThemeManager swaps these two at runtime. -->
+                <ResourceDictionary Source="Themes/Dark.xaml"/>
+                <ResourceDictionary Source="Strings/fa.xaml"/>
+                <ResourceDictionary Source="Styles/Icons.xaml"/>
+                <ResourceDictionary Source="Styles/Controls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="UiFont">pack://application:,,,/Assets/Fonts/#Vazirmatn, Segoe UI, Tahoma</FontFamily>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

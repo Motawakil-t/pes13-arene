@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>2.1.0</Version>
+    <AssemblyVersion>2.1.0.0</AssemblyVersion>
+    <FileVersion>2.1.0.0</FileVersion>
+    <Company>PES13 Arena</Company>
+    <Product>PES13 Arena Launcher</Product>
+    <Copyright>PES13 Arena. Independent product. Not affiliated with Konami or ThirteenServer.</Copyright>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>

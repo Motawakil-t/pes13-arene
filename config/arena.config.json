@@ -1,0 +1,18 @@
+{
+  "serverName": "ThirteenServer",
+  "officialWebsiteUrl": "",
+  "connectionGuideUrl": "",
+  "serverStatusUrl": "",
+  "serverHost": "",
+  "serverPort": 0,
+  "hostsEntries": [],
+  "launcherUpdateUrl": "",
+  "patch": {
+    "patchName": "PES 2013 Patch 1.04",
+    "patchLevel": "1.04",
+    "sourcePageUrl": "",
+    "packages": [],
+    "patchedExeSha256": [],
+    "unpatchedExeSha256": []
+  }
+}

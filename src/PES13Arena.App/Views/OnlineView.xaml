@@ -1,0 +1,81 @@
+<UserControl x:Class="PES13Arena.UI.Views.OnlineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PES13Arena.UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <Grid Margin="36,24,36,20">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+            <local:FrostPanel Style="{StaticResource FrostPanelStyle}"><Grid Margin="28,22,28,22">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource TxtTitle}" Text="{Binding ServerName}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Rectangle Style="{StaticResource StateDot}" Tag="{Binding ServerState}" Margin="0,0,10,0"/>
+                        <TextBlock Style="{StaticResource TxtBody}" Text="{Binding ServerText}"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Style="{StaticResource SecondaryButton}" Command="{Binding CheckServerCommand}" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IconRefresh}" Margin="0,0,8,0"/><TextBlock Text="{DynamicResource T_CheckNow}"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SecondaryButton}" Command="{Binding OpenWebsiteCommand}" Margin="0,0,10,0" ToolTip="{DynamicResource T_WebsiteTip}">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IconExternal}" Margin="0,0,8,0"/><TextBlock Text="{DynamicResource T_Website}"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SecondaryButton}" Command="{Binding OpenGuideCommand}" ToolTip="{DynamicResource T_GuideTip}">
+                        <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icon}" Data="{StaticResource IconDoc}" Margin="0,0,8,0"/><TextBlock Text="{DynamicResource T_Guide}"/></StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid></local:FrostPanel>
+
+            <Border Grid.Row="1" Height="22" Background="Transparent"/>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <local:FrostPanel Style="{StaticResource FrostPanelStyle}" VerticalAlignment="Top"><StackPanel Margin="26,22,26,18">
+                    <TextBlock Style="{StaticResource TxtSection}" Text="{DynamicResource T_HostsTitle}"/>
+                    <TextBlock Style="{StaticResource TxtMuted}" Text="{Binding HostsIntro}" Margin="0,8,0,8"/>
+                    <ItemsControl ItemsSource="{Binding HostsItems}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource StateDot}" Tag="{Binding State}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,7,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Style="{StaticResource TxtBody}" Text="{Binding Text}" LineHeight="22"/>
+                                    <TextBlock Style="{StaticResource TxtMuted}" Text="{Binding Detail}" Visibility="{Binding HasDetail, Converter={StaticResource B2V}}" FontSize="12.5" LineHeight="19"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <WrapPanel Margin="0,12,0,0">
+                        <Button Style="{StaticResource SecondaryButton}" Command="{Binding CopyHostsCommand}" Content="{DynamicResource T_CopyLines}" Margin="0,0,10,8"/>
+                        <Button Style="{StaticResource SecondaryButton}" Command="{Binding OpenHostsCommand}" IsEnabled="{Binding HasHostsItems}" Content="{DynamicResource T_OpenHosts}" Margin="0,0,10,8"/>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource TxtMuted}" Text="{Binding HostsNotice}" FontSize="12.5"/>
+                </StackPanel></local:FrostPanel>
+
+                <local:FrostPanel Grid.Column="2" Style="{StaticResource FrostPanelStyle}" VerticalAlignment="Top"><StackPanel Margin="26,22,26,18">
+                    <TextBlock Style="{StaticResource TxtSection}" Text="{DynamicResource T_Troubleshoot}"/>
+                    <TextBlock Style="{StaticResource TxtMuted}" Text="{DynamicResource T_GuideText}" Margin="0,8,0,12"/>
+                    <Button Style="{StaticResource ActionButton}" Command="{Binding TroubleshootCommand}" HorizontalAlignment="Left" Content="{DynamicResource T_RunTests}"/>
+                    <ItemsControl ItemsSource="{Binding TroubleItems}" Focusable="False" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource StateDot}" Tag="{Binding State}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,7,0,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Style="{StaticResource TxtBody}" Text="{Binding Text}" LineHeight="22"/>
+                                    <TextBlock Style="{StaticResource TxtMuted}" Text="{Binding Detail}" Visibility="{Binding HasDetail, Converter={StaticResource B2V}}" FontSize="12.5" LineHeight="19"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel></local:FrostPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

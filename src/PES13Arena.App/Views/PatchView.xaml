@@ -1,0 +1,92 @@
+<UserControl x:Class="PES13Arena.UI.Views.PatchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PES13Arena.UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <Grid Margin="36,24,36,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="2*" MinWidth="300"/>
+            </Grid.ColumnDefinitions>
+
+            <local:FrostPanel Style="{StaticResource FrostPanelStyle}" VerticalAlignment="Top"><StackPanel Margin="30,26,30,22">
+                <TextBlock Style="{StaticResource TxtTitle}" Text="PES 2013 PATCH UPDATE" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                <TextBlock Style="{StaticResource TxtMuted}" Text="{DynamicResource T_PatchIntro}" Margin="0,10,0,0"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+                    <Rectangle Style="{StaticResource StateDot}" Tag="{Binding PatchStateKey}" Margin="0,0,10,0"/>
+                    <TextBlock Style="{StaticResource TxtBody}" Text="{Binding PatchText}"/>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding NeedsInstallType, Converter={StaticResource B2V}}" Margin="0,22,0,0">
+                    <TextBlock Style="{StaticResource TxtMuted}" Text="{DynamicResource T_InstallType}" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton GroupName="inst" Style="{StaticResource SegButton}" Content="{DynamicResource T_Retail}" IsChecked="{Binding IsRetail, Mode=TwoWay}" Margin="0,0,8,0"/>
+                        <RadioButton GroupName="inst" Style="{StaticResource SegButton}" Content="{DynamicResource T_Digital}" IsChecked="{Binding IsDigital, Mode=TwoWay}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Style="{StaticResource ActionButton}" Command="{Binding UpdatePatchCommand}" HorizontalAlignment="Left" Margin="0,26,0,0" MinHeight="52" Padding="28,10">
+                    <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource IconPatch}" Margin="0,0,10,0"/>
+                        <TextBlock Text="{Binding PatchTitleLevel, StringFormat=UPDATE TO PATCH {0}}" FontSize="15" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <TextBlock Style="{StaticResource TxtMuted}" Text="{Binding BlockedText}" Margin="0,10,0,0" Visibility="{Binding HasBlockedText, Converter={StaticResource B2V}}"/>
+
+                <WrapPanel Margin="0,22,0,0">
+                    <Button Style="{StaticResource SecondaryButton}" Command="{Binding CancelPatchCommand}" Content="{DynamicResource T_Cancel}" Margin="0,0,10,8" Visibility="{Binding PatchBusy, Converter={StaticResource B2V}}"/>
+                    <Button Style="{StaticResource SecondaryButton}" Command="{Binding RestoreCommand}" Content="{DynamicResource T_Restore}" Margin="0,0,10,8"/>
+                    <Button Style="{StaticResource LinkButton}" Command="{Binding OpenSourceCommand}" Content="{DynamicResource T_SourcePage}" Margin="0,8,18,8" Visibility="{Binding HasSourceUrl, Converter={StaticResource B2V}}"/>
+                    <Button Style="{StaticResource LinkButton}" Command="{Binding MarkPatchedCommand}" Content="{DynamicResource T_MarkPatched}" Margin="0,8,0,8" Visibility="{Binding CanMarkPatched, Converter={StaticResource B2V}}"/>
+                </WrapPanel>
+            </StackPanel></local:FrostPanel>
+
+            <!-- The pipeline is the real sequence the installer runs, so the list shows live progress, not decoration. -->
+            <local:FrostPanel Grid.Column="2" Style="{StaticResource FrostPanelStyle}" VerticalAlignment="Top"><StackPanel Margin="26,22,26,22">
+                <TextBlock Style="{StaticResource TxtSection}" Text="{DynamicResource T_Steps}" Margin="0,0,0,10"/>
+                <Border Style="{StaticResource Divider}"/>
+                <ItemsControl ItemsSource="{Binding Steps}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,9">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Ellipse x:Name="Ring" Width="14" Height="14" StrokeThickness="1.6" Stroke="{DynamicResource BrushTextSecondary}" Fill="Transparent" HorizontalAlignment="Left"/>
+                                <Path x:Name="Tick" Style="{StaticResource Icon}" Data="{StaticResource IconCheck}" Width="14" Height="14" HorizontalAlignment="Left" TextElement.Foreground="{DynamicResource BrushOk}" Visibility="Collapsed"/>
+                                <Path x:Name="Cross" Style="{StaticResource Icon}" Data="{StaticResource IconClose}" Width="12" Height="12" HorizontalAlignment="Left" TextElement.Foreground="{DynamicResource BrushBad}" Visibility="Collapsed"/>
+                                <TextBlock x:Name="Label" Grid.Column="1" Style="{StaticResource TxtMuted}" Text="{Binding Text}" LineHeight="20"/>
+                            </Grid>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding State}" Value="active">
+                                    <Setter TargetName="Ring" Property="Fill" Value="{DynamicResource BrushCyan}"/>
+                                    <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource BrushCyan}"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource BrushText}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding State}" Value="done">
+                                    <Setter TargetName="Ring" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource BrushText}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding State}" Value="failed">
+                                    <Setter TargetName="Ring" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="Cross" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource BrushBad}"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border Style="{StaticResource Divider}"/>
+                <ProgressBar Margin="0,16,0,0" Minimum="0" Maximum="100" Value="{Binding PatchProgress}" Visibility="{Binding PatchBusy, Converter={StaticResource B2V}}"/>
+                <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto" Margin="0,14,0,0" Focusable="False">
+                    <ItemsControl ItemsSource="{Binding PatchLog}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Style="{StaticResource TxtMuted}" FontSize="12.5" LineHeight="19" Text="{Binding}"/></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel></local:FrostPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
